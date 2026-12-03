@@ -9,7 +9,7 @@ import type { Site } from '../_types/site';
 export type RouteParams = { [param: string]: string | string[] | undefined };
 
 /** Params of this folder's own routes: never a locale. */
-const OWN_PARAMS = new Set(['slug', 'collection']);
+const OWN_PARAMS = new Set(['slug', 'collection', 'n']);
 
 const LOCALE_PATTERN = /^[a-z]{2,3}([-_][a-z0-9]{2,8})?$/i;
 

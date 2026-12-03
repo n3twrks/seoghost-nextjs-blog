@@ -2,6 +2,7 @@
 import Link from 'next/link';
 
 import type { Messages } from '../../_i18n/messages';
+import { blogPagePath } from '../../_lib/format';
 
 type Props = {
   currentPage: number;
@@ -9,9 +10,9 @@ type Props = {
   /** Path of the listing, e.g. /blog. */
   basePath: string;
   t: Messages;
+  /** In-app preview: it has no /page/{n} route and paginates with ?page=. */
+  queryLinks?: boolean;
 };
-
-const hrefFor = (basePath: string, page: number) => (page === 1 ? basePath : `${basePath}?page=${page}`);
 
 /** First, last and the neighbors of the current page, with gaps marked as null. */
 function visiblePages(current: number, total: number): (number | null)[] {
@@ -31,14 +32,16 @@ function visiblePages(current: number, total: number): (number | null)[] {
 const linkClass = 'sg-pagination-item';
 
 // Real links (not a "load more" button) so search engines can follow them.
-export default function Pagination({ currentPage, totalPages, basePath, t }: Props) {
+export default function Pagination({ currentPage, totalPages, basePath, t, queryLinks = false }: Props) {
   if (totalPages <= 1) return null;
 
+  const hrefFor = (page: number) => (queryLinks && page > 1 ? `${basePath}?page=${page}` : blogPagePath(basePath, page));
+
   return (
-    <nav aria-label="Pagination" className="mt-16 flex flex-wrap items-center justify-center gap-2">
+    <nav aria-label="Pagination" className="sg-pagination mt-16 flex flex-wrap items-center justify-center gap-2">
       {currentPage > 1 ? (
         <Link
-          href={hrefFor(basePath, currentPage - 1)}
+          href={hrefFor(currentPage - 1)}
           rel="prev"
           className={linkClass}
         >
@@ -54,7 +57,7 @@ export default function Pagination({ currentPage, totalPages, basePath, t }: Pro
         ) : (
           <Link
             key={page}
-            href={hrefFor(basePath, page)}
+            href={hrefFor(page)}
             aria-current={page === currentPage ? 'page' : undefined}
             className={linkClass}
           >
@@ -65,7 +68,7 @@ export default function Pagination({ currentPage, totalPages, basePath, t }: Pro
 
       {currentPage < totalPages ? (
         <Link
-          href={hrefFor(basePath, currentPage + 1)}
+          href={hrefFor(currentPage + 1)}
           rel="next"
           className={linkClass}
         >

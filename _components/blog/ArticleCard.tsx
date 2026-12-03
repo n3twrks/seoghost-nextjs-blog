@@ -15,7 +15,7 @@ type Props = {
 
 export default function ArticleCard({ article, basePath, t }: Props) {
   return (
-    <article className="group flex flex-col gap-4">
+    <article className="sg-article-card group flex flex-col gap-4">
       <Link href={`${basePath}/${article.slug}`} aria-label={article.title} tabIndex={-1}>
         <CoverImage
           src={article.cover_image_url}

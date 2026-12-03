@@ -15,7 +15,7 @@ type Props = {
 export default function AuthorLine({ authorName, authorAvatarUrl, date, t }: Props) {
   return (
     <div
-      className={`sg-meta flex items-center gap-3 ${authorName ? 'justify-between' : 'justify-start'}`}
+      className={`sg-author-line sg-meta flex items-center gap-3 ${authorName ? 'justify-between' : 'justify-start'}`}
     >
       {authorName ? (
         <span className="flex min-w-0 items-center gap-2">

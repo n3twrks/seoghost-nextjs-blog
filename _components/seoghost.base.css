@@ -92,6 +92,10 @@
     --sg-btn-transform: none;
     --sg-btn-tracking: normal;
 
+    /* Article cards: no inner space by default. Set one when your theme gives them a background or a border. */
+    --sg-article-card-padding: 0;
+    --sg-featured-padding: 0;
+
     /* Effects */
     --sg-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
     --sg-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
@@ -383,6 +387,14 @@
   }
   .sg-accent-text {
     color: var(--sg-accent);
+  }
+
+  /* Cards of the blog index and of the related articles. */
+  .sg-article-card {
+    padding: var(--sg-article-card-padding);
+  }
+  .sg-featured {
+    padding: var(--sg-featured-padding);
   }
 
   /* ---------- Actions ---------- */

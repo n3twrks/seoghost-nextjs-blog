@@ -35,9 +35,10 @@ export default function ArticleCtaBlock({ cta, accent, articleSlug, locale }: Pr
     <aside
       className="sg-article-cta my-10 px-6 py-8 text-center md:px-10"
       style={{
-        background: colors.background,
-        color: colors.text,
-        border: cta.border_enabled ? `1px solid ${colors.border}` : 'none',
+        // SEOGhost's colors, unless your theme sets the --seoghost-cta-* variable.
+        background: `var(--seoghost-cta-bg, ${colors.background})`,
+        color: `var(--seoghost-cta-text, ${colors.text})`,
+        border: cta.border_enabled ? `1px solid var(--seoghost-cta-border, ${colors.border})` : 'none',
       }}
     >
       {cta.image_url ? (
@@ -72,9 +73,9 @@ export default function ArticleCtaBlock({ cta, accent, articleSlug, locale }: Pr
         href={withTracking(cta.button_url, articleSlug)}
         className="sg-article-cta-btn mt-6"
         style={{
-          background: colors.button_background,
-          color: colors.button_text,
-          borderRadius: BUTTON_RADIUS[cta.button_radius ?? 'rounded'],
+          background: `var(--seoghost-cta-btn-bg, ${colors.button_background})`,
+          color: `var(--seoghost-cta-btn-text, ${colors.button_text})`,
+          borderRadius: `var(--seoghost-cta-btn-radius, ${BUTTON_RADIUS[cta.button_radius ?? 'rounded']})`,
         }}
       >
         {cta.button_label}

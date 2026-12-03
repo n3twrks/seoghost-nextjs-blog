@@ -14,7 +14,8 @@ import RelatedArticles from '../_components/blog/RelatedArticles';
 import { appearanceOf } from '../_lib/appearance';
 import { isArticleCtaVisible, splitAtFirstH2 } from '../_lib/article-cta';
 import { formatDate } from '../_lib/format';
-import { articleFaqJsonLd } from '../_lib/json-ld';
+import { articleBreadcrumbJsonLd, articleFaqJsonLd } from '../_lib/json-ld';
+import { homePath, localeFromBlogPath } from '../_lib/locale';
 import { ensureHeadingIds } from '../_lib/toc';
 import type { Article, ArticleSummary, Site } from '../_types/blog';
 
@@ -58,6 +59,14 @@ export default function ArticleView({ article, related, site, basePath, t, previ
   };
 
   const faqJsonLd = articleFaqJsonLd(article.content_html);
+  const breadcrumbJsonLd = preview
+    ? null
+    : articleBreadcrumbJsonLd({
+        home: homePath(localeFromBlogPath(basePath)),
+        blog: basePath,
+        article: `${basePath}/${article.slug}`,
+        labels: { home: t.home, blog: t.badge, article: article.title },
+      });
 
   return (
     <main>
@@ -65,6 +74,12 @@ export default function ArticleView({ article, related, site, basePath, t, previ
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
+      {breadcrumbJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c') }}
+        />
+      )}
       {faqJsonLd && (
         <script
           type="application/ld+json"
@@ -80,7 +95,7 @@ export default function ArticleView({ article, related, site, basePath, t, previ
       </Link>
 
       <article className="mt-8">
-        <header className="mx-auto max-w-5xl text-center">
+        <header className="sg-article-header mx-auto max-w-5xl text-center">
           <CategoryLink tag={article.tags[0]} fallbackLabel={t.defaultCategory} />
           <h1 className="sg-h1 mt-3">
             {article.title}
@@ -91,7 +106,7 @@ export default function ArticleView({ article, related, site, basePath, t, previ
 
           <div className="mt-8 flex flex-col items-center gap-3">
             {authorName ? (
-              <div className="flex items-center gap-3">
+              <div className="sg-author-box flex items-center gap-3">
                 {authorAvatarUrl ? (
                   <Image src={authorAvatarUrl} alt={authorName} width={48} height={48} className="sg-avatar h-12 w-12 flex-none" />
                 ) : null}

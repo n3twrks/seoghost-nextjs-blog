@@ -8,7 +8,17 @@ export function formatDate(iso: string, locale: string): string {
   });
 }
 
-/** Parses ?page=, falling back to 1 for anything that is not a positive integer. */
+/** A page number of /blog/page/{n}: a positive integer written plainly, else null. */
+export function parsePageNumber(value: string): number | null {
+  return /^[1-9]\d{0,5}$/.test(value) ? Number(value) : null;
+}
+
+/** Address of a page of the blog index: page 1 is the blog root. */
+export function blogPagePath(basePath: string, page: number): string {
+  return page === 1 ? basePath : `${basePath}/page/${page}`;
+}
+
+/** Parses ?page= (in-app preview), falling back to 1 for anything that is not a positive integer. */
 export function getPageParam(value: string | undefined): number {
   const page = Number(value);
   return Number.isInteger(page) && page > 0 ? page : 1;

@@ -13,7 +13,7 @@ export default function RelatedArticles({ articles, basePath, t }: Props) {
   if (articles.length === 0) return null;
 
   return (
-    <section className="mt-24">
+    <section className="sg-related mt-24">
       <h2 className="sg-h3 mb-8">{t.keepReading}</h2>
       <ArticleGrid
         articles={articles}

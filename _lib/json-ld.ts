@@ -1,5 +1,5 @@
 // src/templates/saas/(seoghost)/_lib/json-ld.ts
-// Structured data for search and AI answer engines: FAQPage + BreadcrumbList.
+// Structured data for search and AI answer engines: Blog, FAQPage and BreadcrumbList.
 import type { FaqBlock, ProgrammaticPage } from '../_types/pages';
 
 // "FAQ" heading in the languages a site can be written in (same list as the SEO scorer; accents are stripped before the test).
@@ -37,6 +37,48 @@ export function articleFaqJsonLd(contentHtml: string) {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: entities.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
+  };
+}
+
+const absolute = (path: string) => `${(process.env.NEXT_PUBLIC_SEOGHOST_SITE_URL ?? '').replace(/\/$/, '')}${path}`;
+
+/** `trail` goes from the home page to the current one, as site paths. */
+function breadcrumbList(trail: { name: string; path: string }[]) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map((step, index) => ({ '@type': 'ListItem', position: index + 1, name: step.name, item: absolute(step.path) })),
+  };
+}
+
+/** The blog index: tells search engines this is the blog of the site, with its breadcrumb. */
+export function blogIndexJsonLd(input: {
+  home: string;
+  blog: string;
+  page: string;
+  labels: { home: string; blog: string };
+  description: string;
+  language: string | undefined;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'Blog', name: input.labels.blog, description: input.description, url: absolute(input.page), inLanguage: input.language },
+      breadcrumbList([
+        { name: input.labels.home, path: input.home },
+        { name: input.labels.blog, path: input.blog },
+      ]),
+    ],
+  };
+}
+
+export function articleBreadcrumbJsonLd(input: { home: string; blog: string; article: string; labels: { home: string; blog: string; article: string } }) {
+  return {
+    '@context': 'https://schema.org',
+    ...breadcrumbList([
+      { name: input.labels.home, path: input.home },
+      { name: input.labels.blog, path: input.blog },
+      { name: input.labels.article, path: input.article },
+    ]),
   };
 }
 

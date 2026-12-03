@@ -10,6 +10,8 @@ export type Messages = {
   title: string;
   description: string;
   metaTitle: string;
+  /** Title of the pages after the first one: {page} is replaced by the number. */
+  metaTitlePage: string;
 
   readMoreLabel: string;
   minRead: string;

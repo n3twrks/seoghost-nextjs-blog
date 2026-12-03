@@ -1,4 +1,4 @@
-/* seoghost.theme.example.css — Theme v1
+/* seoghost.theme.example.css — Theme v1.1
 
    Copy this file ONCE to src/styles/seoghost.theme.css (outside the (seoghost) folder)
    and import it in your globals.css, after Tailwind:
@@ -20,8 +20,10 @@
    - global rules of your site that are not in a layer (e.g. `h1 { … }` or `button { … }`
      in globals.css) also win over the defaults: move them into @layer base, or counter
      them here;
-   - colours chosen in SEOGhost (accent, article CTA block, newsletter design) are data,
-     set inline: change them in SEOGhost.
+   - colours chosen in SEOGhost (article CTA block, newsletter fade) are data, set inline:
+     change them in SEOGhost, or override them with the --seoghost-* variables below;
+   - Tailwind v3 has no cascade layers: if a rule below does not apply, prefix it with
+     :root (e.g. `:root .sg-btn-primary`).
 */
 
 :root {
@@ -30,6 +32,14 @@
   /* --seoghost-font: var(--font-sans);   blog font (Inter otherwise); the pages inherit yours */
   /* --sg-font-body: …;                   same as --seoghost-font, wins over it */
   /* --sg-font-heading: …;                titles (inherit otherwise) */
+
+  /* ---------- Colours chosen in SEOGhost, overridden here ---------- */
+  /* --seoghost-cta-bg, --seoghost-cta-text, --seoghost-cta-border          CTA block inside the articles */
+  /* --seoghost-cta-btn-bg, --seoghost-cta-btn-text, --seoghost-cta-btn-radius   its button */
+  /* --seoghost-newsletter-fade: linear-gradient(…);                        fade of the newsletter banner */
+
+  /* ---------- Article cards ---------- */
+  /* --sg-article-card-padding: 0;  --sg-featured-padding: 0; */
 
   /* ---------- Container ---------- */
   /* --sg-container-max: 72rem;           blog, match your site's container */
@@ -78,6 +88,8 @@
    Titles      .sg-display .sg-h1 .sg-h2 .sg-h3 .sg-h4 .sg-h5 .sg-price
    Text        .sg-lead .sg-text .sg-small .sg-meta .sg-meta-strong .sg-faint .sg-caption .sg-author-name .sg-status
    Links       .sg-link .sg-title-link .sg-back-link .sg-breadcrumbs .sg-badge
+   Blocks      .sg-page-header .sg-featured .sg-article-card .sg-article-header .sg-author-box .sg-author-line
+               .sg-related .sg-pagination .sg-newsletter[data-variant='banner|split|minimal'] .sg-end-cta
    Surfaces    .sg-eyebrow .sg-tag .sg-cover .sg-media .sg-media-sm .sg-empty .sg-block .sg-cta .sg-panel
                .sg-divider .sg-accent-bg .sg-accent-gradient .sg-accent-tint .sg-accent-text
    Actions     .sg-btn .sg-btn-lg .sg-btn-primary .sg-btn-gradient .sg-btn-secondary .sg-btn-on-accent .sg-btn-contrast

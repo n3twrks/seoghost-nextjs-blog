@@ -15,7 +15,7 @@ type Props = {
 
 export default function FeaturedArticle({ article, basePath, t }: Props) {
   return (
-    <article className="group grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+    <article className="sg-featured group grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
       <Link href={`${basePath}/${article.slug}`} aria-label={article.title} tabIndex={-1}>
         <CoverImage
           src={article.cover_image_url}

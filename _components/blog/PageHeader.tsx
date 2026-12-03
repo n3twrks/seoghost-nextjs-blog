@@ -8,7 +8,7 @@ type Props = {
 
 export default function PageHeader({ badge, title, description }: Props) {
   return (
-    <header className="mx-auto max-w-3xl text-center">
+    <header className="sg-page-header mx-auto max-w-3xl text-center">
       <span className="sg-eyebrow">
         {badge}
       </span>

@@ -8,6 +8,7 @@ export const en: Messages = {
   title: 'Articles & Resources',
   description: 'Practical guides, tips and news to help you get more out of what we do.',
   metaTitle: 'Blog',
+  metaTitlePage: 'Blog (page {page})',
 
   readMoreLabel: 'Read article',
   minRead: 'min read',

@@ -31,18 +31,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = article.seo_title || article.title;
   const description = article.meta_description || article.excerpt || undefined;
 
+  const url = `${blogPath(installPath(locale, site))}/${article.slug}`;
+  const cover = article.cover_image_url;
+
   return {
     title,
     description,
-    alternates: { canonical: `${blogPath(installPath(locale, site))}/${article.slug}` },
+    alternates: { canonical: url },
     openGraph: {
       type: 'article',
       title,
       description,
+      url,
+      siteName: site?.name,
+      authors: article.author_name ? [article.author_name] : undefined,
       publishedTime: article.published_at,
       modifiedTime: article.updated_at ?? undefined,
-      images: article.cover_image_url ? [{ url: article.cover_image_url }] : undefined,
+      images: cover ? [{ url: cover }] : undefined,
     },
+    ...(cover ? { twitter: { card: 'summary_large_image', title, description, images: [cover] } } : {}),
   };
 }
 

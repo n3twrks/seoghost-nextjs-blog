@@ -103,7 +103,7 @@ with your own values (paths, URLs, snippets) already filled in.
    }
    ```
 
-Routes: `/blog`, `/blog/<article>`, `/<prefix>` (collection
+Routes: `/blog`, `/blog/page/<n>`, `/blog/<article>`, `/<prefix>` (collection
 hub), `/<prefix>/<page>`, `/seoghost/sitemap.xml` and `/seoghost/revalidate`
 (called by SEOGhost only), each under your locale or install path when you have
 one. Your own routes always win over a collection prefix, and SEOGhost refuses the
@@ -160,8 +160,13 @@ list of tokens and recipes is in `seoghost.theme.example.css` and
 - Global rules of your site outside any layer (`h1 { … }`, `button { … }` in
   `globals.css`) also win over the defaults: move them into `@layer base`, or
   counter them in the theme.
-- Colors chosen in SEOGhost (article CTA block, newsletter design) are data:
-  change them in SEOGhost.
+- Colors chosen in SEOGhost (article CTA block, newsletter fade) are data: change
+  them in SEOGhost, or override them in the theme with `--seoghost-cta-*` and
+  `--seoghost-newsletter-fade`.
+- Cards (`.sg-article-card`, `.sg-featured`) have no inner space by default: give
+  them one with `--sg-article-card-padding` and `--sg-featured-padding`.
+- Tailwind v3 has no cascade layers: if a theme rule does not apply, prefix it
+  with `:root` (e.g. `:root .sg-btn-primary`).
 
 To match your site automatically, ask your coding agent:
 
@@ -198,6 +203,26 @@ not show it. Copy the new folder, then switch the block on in SEOGhost.
 
 No setting to report: they all live in SEOGhost.
 
+## Changelog
+
+**1.1.0**
+
+- Blog index pagination moves from `/blog?page=2` to `/blog/page/2`, statically
+  rendered, each page with its own canonical and title. If Google already indexed
+  your `?page=` addresses, redirect them in `next.config.ts` (optional):
+
+  ```ts
+  async redirects() {
+    return [{ source: '/blog', has: [{ type: 'query', key: 'page', value: '(?<n>\\d+)' }], destination: '/blog/page/:n', permanent: true }];
+  }
+  ```
+
+  Prefix both paths with your locale or install path if you have one.
+- Structured data: `Blog` and `BreadcrumbList` on the index, `BreadcrumbList` on articles.
+- Social metadata: `og:url`, `og:site_name` and Twitter large cards.
+- Theme: new hooks and `--seoghost-cta-*` variables (see `seoghost.theme.example.css`).
+  Your theme file keeps working unchanged.
+
 ## Theme changes
 
 Renaming or removing a token or a recipe is a breaking change and is listed here
@@ -222,7 +247,8 @@ yet, wrong domain), the 1-hour cache still applies.
 - Requests run on the server only: the API key never reaches the browser.
 - Article HTML is sanitized by SEOGhost before it reaches your site; programmatic
   pages are plain-text blocks, never rendered as HTML.
-- Structured data: `Article` on articles, `BreadcrumbList` + `FAQPage` on
+- Structured data: `Blog` + `BreadcrumbList` on the blog index, `Article` +
+  `BreadcrumbList` (+ `FAQPage`) on articles, `BreadcrumbList` + `FAQPage` on
   programmatic pages.
 - Unknown paths of your site go through `[collection]`: they are answered with your
   own 404 page, without calling the SEOGhost API (the list of collection prefixes is

@@ -130,7 +130,7 @@ export default function NewsletterBlock({ labels, source, disabled = false, desi
       : `linear-gradient(rgba(${rgb}, ${strength * 0.75}), rgba(${rgb}, ${strength * 0.75}))`;
 
     return (
-      <section className="sg-block relative isolate mt-24 overflow-hidden lg:border-0 lg:bg-transparent">
+      <section data-variant="banner" className="sg-newsletter sg-block relative isolate mt-24 overflow-hidden lg:border-0 lg:bg-transparent">
         {/* Already WebP and under 150 KB: served as is. */}
         <div className="relative h-56 lg:absolute lg:inset-0 lg:-z-20 lg:h-auto">
           <Image
@@ -142,7 +142,7 @@ export default function NewsletterBlock({ labels, source, disabled = false, desi
             className="object-cover"
           />
         </div>
-        <div className="absolute inset-0 -z-10 hidden lg:block" style={{ background: fade }} aria-hidden="true" />
+        <div className="absolute inset-0 -z-10 hidden lg:block" style={{ background: `var(--seoghost-newsletter-fade, ${fade})` }} aria-hidden="true" />
         <div
           data-tone={tone}
           className={`sg-overlay-text flex flex-col items-center px-6 py-10 text-center lg:min-h-[26rem] lg:justify-center lg:px-14 lg:py-14 ${layout.text}`}
@@ -161,7 +161,7 @@ export default function NewsletterBlock({ labels, source, disabled = false, desi
 
   if (chosen.variant === 'minimal') {
     return (
-      <section className="sg-divider mt-24 flex flex-col gap-6 border-y py-10 md:flex-row md:items-center md:justify-between">
+      <section data-variant="minimal" className="sg-newsletter sg-divider mt-24 flex flex-col gap-6 border-y py-10 md:flex-row md:items-center md:justify-between">
         <div className="max-w-md">
           <h2 className="sg-h4">{title}</h2>
           <p className="sg-small mt-1">{description}</p>
@@ -173,7 +173,7 @@ export default function NewsletterBlock({ labels, source, disabled = false, desi
 
   // Split is the last remaining variant.
   return (
-    <section className="sg-block mt-24 grid overflow-hidden lg:grid-cols-2">
+    <section data-variant="split" className="sg-newsletter sg-block mt-24 grid overflow-hidden lg:grid-cols-2">
       <CoverImage
         src={imageUrl}
         alt=""
