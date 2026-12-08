@@ -205,6 +205,15 @@ No setting to report: they all live in SEOGhost.
 
 ## Changelog
 
+**1.2.0**
+
+- Article titles no longer take the `title.template` of your layout: the `<title>` of an
+  article is exactly the one written in SEOGhost, sized to fit a search result. A suffix
+  such as `· Your site` made it too long. The blog index (`/blog`, `/blog/page/<n>`) still
+  follows your template.
+- If you had added your own `blog/[slug]/layout.tsx` to remove the suffix, it is no longer
+  needed. Do not add files inside `(seoghost)`: an update replaces the whole folder.
+
 **1.1.0**
 
 - Blog index pagination moves from `/blog?page=2` to `/blog/page/2`, statically

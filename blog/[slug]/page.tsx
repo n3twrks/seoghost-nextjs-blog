@@ -35,7 +35,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cover = article.cover_image_url;
 
   return {
-    title,
+    // `absolute`: the title is written to fit a search result (50-60 characters), so the `title.template` of your layout
+    // ("%s · Your site") is not applied to articles. The blog index keeps it.
+    title: { absolute: title },
     description,
     alternates: { canonical: url },
     openGraph: {

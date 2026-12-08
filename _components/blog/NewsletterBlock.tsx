@@ -8,6 +8,8 @@ import type { NewsletterCtaDesign } from '../../_types/blog';
 import { DEFAULT_NEWSLETTER_IMAGE } from '../../_lib/media-url';
 import { subscribe, type SubscribeState } from '../../_lib/subscribe';
 import CoverImage from './CoverImage';
+// Also rendered alone by the newsletter editor of SEOGhost: it loads the kit's styles itself (as ArticleCtaBlock does).
+import '../seoghost.base.css';
 
 // Plain strings only: this component runs in the browser, so it cannot receive the full messages object.
 type Labels = {
